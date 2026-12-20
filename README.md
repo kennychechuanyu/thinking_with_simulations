@@ -146,21 +146,31 @@ the settings. To run it in R:
 shiny::runApp("shiny_app", launch.browser = TRUE)
 ```
 
-The app also runs in a web browser without R, at
-<https://kennychechuanyu.github.io/thinking_with_simulations/>. The first visit takes
-a while, because R and the packages are loaded into the browser. This version is
-made with shinylive (0.5.0 or later):
+[Open the browser version](https://kennychechuanyu.github.io/thinking_with_simulations/).
+The first page includes the opening question, feedback data and Explore. Figures
+and the selected experiment load as needed. Answers stay in the current tab.
+Download the notes before closing or reloading it.
 
-```r
-shinylive::export("shiny_app", "site", template_params = list(title = "Thinking with Computational Models"))
+The web build runs the Shiny app's R handlers to generate the questions,
+feedback, tables and figures. Explore computes the trial sequence in JavaScript.
+To rebuild in a clean output directory and compare Explore with R, run these
+commands from the repository root with the app dependencies, jsonlite, ragg
+and Node.js 22.18 or later installed.
+
+```sh
+Rscript web/build.R site
+Rscript web/verify.R
 ```
 
-The app computes the model results as it runs, with `shiny_app/R/models.R`, a copy of
+Serve the contents of `site/` over HTTP. GitHub Pages serves the generated
+files from the root of the `gh-pages` branch. Rebuild after changing the app.
+
+The R app computes the model results as it runs, with `shiny_app/R/models.R`, a copy of
 `R/models.R`, and fits no models. The simulated experiments of Steps 5 and 6
 are taken from the simulation study of Sections 6 and 7 by
 `shiny_app/make_inference_cases.R`, which regenerates their responses from the saved
 seeds, analyzes them with the study's code and writes
-`shiny_app/data/inference_cases.rds`. The app uses no file outside `shiny_app/`.
+`shiny_app/data/inference_cases.rds`. The R app uses no file outside `shiny_app/`.
 
 `tests/verify_app.R` checks that the app's copy of `R/models.R` is identical to the
 original and that the app's calculations give the values in the paper.
